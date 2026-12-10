@@ -4,6 +4,10 @@ Revise approved wording, position and font size on a single editable SVG packagi
 
 agent-domain-packaging 0.1.0a3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
+## Existing-tool integration example
+
+[Independent PyMuPDF and ZXing-C++ PDF readback](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/pymupdf-zxing-label/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/pymupdf-zxing-label) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+
 ## Supported inputs
 
 - Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region
