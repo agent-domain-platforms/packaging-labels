@@ -1,10 +1,12 @@
 # SVG label copy editing, PDF export and EAN-13 verification
 
+Edit approved copy in a supported SVG label. Check glyph bounds and decode the existing EAN-13 barcode in the rendered PDF before accepting a revision.
+
 ## Can a readable barcode still fail?
 
 Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed. This example uses synthetic inputs.
 
-[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
+[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [How to fit longer text at the approved font minimum and read the PDF barcode](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/packaging) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
 
 Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.
 
@@ -21,16 +23,17 @@ python tools/try_workflow.py packaging --plan
 python tools/try_workflow.py packaging --verify examples/verified/packaging/sample
 ```
 
-### Repeat the workflow
+### Repeat the workflow with the release archive
 
 Check the native PDF and barcode requirements in the package guide. Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
 
 ```sh
 python tools/try_workflow.py packaging --out trial-packaging
 python tools/try_workflow.py packaging --verify trial-packaging
+python tools/try_workflow.py packaging --summary trial-packaging
 ```
 
-If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
+The summary checks the bundled run locally. It leaves out personal paths and file contents. You can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 

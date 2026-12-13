@@ -122,6 +122,13 @@
       "--verify",
       "trial-packaging"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "packaging",
+      "--summary",
+      "trial-packaging"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -129,6 +136,7 @@
       "--verify",
       "examples/verified/packaging/sample"
     ],
+    "local_source": null,
     "guide": "examples/verified/packaging/README.md",
     "receipt": "examples/verified/packaging/sample/workflow-result.json",
     "artifacts": [

@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "skills/ean13-label-editing"
   },
   "example": {
-    "tag": "skills-v0.1.3",
-    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "tag": "skills-v0.1.4",
+    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
     "path": "examples/verified/packaging",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
+    "sha256": "b698dee9f6337c8c8786e7d7035c6d166980779d45d95307fc6d12b3e3a3ac1f"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,33 +43,33 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "fd02e81734b8808c9284691e410b4e3925204143269cd95e0f900fa53e7604d8"
+      "sha256": "df658e71e2c774d8c48fd95f99946ee28307af4d788897528b734f4c79976d95"
     },
     "capabilities.json": {
-      "sha256": "84f9abf73e16159921e70b509d1b89a0b6c5bd7f8259a81b93fd5de0d62a5663"
+      "sha256": "3240a47ccb529e5344ae4efc0f8d846601b977f3b80303bf5934da0570a2ab11"
     },
     "examples/verified/packaging/README.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/packaging/README.md",
       "sha256": "3cb32ba8f1f9ead2efb204e1a9177927463a0084b59e742ac66fe2abf7191fc3"
     },
     "examples/verified/packaging/run.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/packaging/run.py",
       "sha256": "0833a54bc8966a20504507b19bac44a09217b7b854c369fb3269ad73dde79bd5"
     },
     "examples/verified/packaging/sample/blocked.pdf": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/packaging/sample/blocked.pdf",
       "sha256": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f"
     },
     "examples/verified/packaging/sample/clean.pdf": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/packaging/sample/clean.pdf",
       "sha256": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8"
     },
     "examples/verified/packaging/sample/workflow-result.json": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "examples/verified/packaging/sample/workflow-result.json",
       "sha256": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
     },
@@ -224,14 +224,14 @@
       "sha256": "15b8d2cdeeba4d43dbb7ad90ed2d0a540d7eacd314a0522de22d572f8acee790"
     },
     "skills/ean13-label-editing/SKILL.md": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "skills/ean13-label-editing/SKILL.md",
-      "sha256": "410409ece7d0749fa363ed3579bb2d7d029d22a844ca7b5ce25569eb290f6b9c"
+      "sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf"
     },
     "tools/try_workflow.py": {
-      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
       "source_path": "tools/try_workflow.py",
-      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
+      "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   }
 }
