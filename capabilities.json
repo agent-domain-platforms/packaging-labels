@@ -2,41 +2,41 @@
   "schema_version": "1",
   "name": "packaging-labels",
   "status": "experimental-alpha",
-  "description": "Revise approved wording, position and font size on a single editable SVG packaging label. Export PDF and verify dieline margins, minimum text size, and the expected EAN-13 from rendered pixels.",
+  "description": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.3",
-    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS"
+    "tag": "v0.1.0-alpha.9",
+    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "version": "0.1.0a3",
+      "version": "0.1.0a4",
       "runtime": "python>=3.12,<3.14",
       "cli": "adp-packaging",
       "capability": "packages/packaging/capability.json",
-      "intent": "Compose approved label copy, placement and font-size edits, render PDF, check safety margins and EAN-13, then commit.",
+      "intent": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
       "readme": "packages/packaging/README.md",
       "source": "packages/packaging",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/packaging.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/packaging.md",
       "release_assets": [
         {
-          "filename": "agent_domain_packaging-0.1.0a3-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl",
-          "sha256": "c06c02e5081863d0fa012e6699a87fc69bbffcd65da59c43295b25a8002fb82e",
-          "size_bytes": 43853
+          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
+          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
+          "size_bytes": 51596
         },
         {
-          "filename": "agent_domain_packaging-0.1.0a3.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3.tar.gz",
-          "sha256": "6d0fc4590f3264d18045f8100c06a7199fc47a9ad78061b75ace84e872a9372d",
-          "size_bytes": 60692
+          "filename": "agent_domain_packaging-0.1.0a4.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz",
+          "sha256": "83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b",
+          "size_bytes": 73762
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent_domain_packaging-0.1.0a3-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-packaging",
@@ -57,9 +57,11 @@
           "requirement": "python>=3.12,<3.14"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/packaging/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json",
       "selection_hints": {
         "task_phrases": [
+          "Check left and right EAN-13 quiet zones in the rendered label PDF",
+          "Generate two SKU variants from one template and check each approval separately",
           "Update approved wording on an editable SVG label",
           "Fit Helvetica label text while keeping its anchor fixed",
           "Check minimum text size in a label and its PDF export",
@@ -68,19 +70,27 @@
         ],
         "accepted_inputs": [
           "Single-label SVG in millimetres with an axis-aligned rounded rectangular dieline, editable Helvetica text and one EAN-13 region",
-          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode"
+          "External ApprovalSpec v1 JSON with approved wording, geometry and expected barcode",
+          "A horizontal EAN-13 with explicit quiet-zone checks or two separately approved SKU records"
         ],
         "outputs": [
           "One-page PDF exported from the active label revision",
-          "JSON command responses with inspection data, verdicts, artifact references and receipts"
+          "JSON command responses with inspection data, verdicts, artifact references and receipts",
+          "Quiet-zone measurements or separate label outputs for the two SKUs"
         ],
         "choose_other_route_when": [
           "Missing external approval specification or expected barcode",
           "PDF-only artwork, outlined or raster text, or SVG with external resources, clipping, hidden or transparent content, or stylesheets",
-          "Requests to edit the dieline or barcode, or handle multiple panels or SKU batches",
+          "Freeform barcode editing, multiple panels or batches beyond the two-SKU profile",
           "Spot-colour or ICC workflows, physical barcode grading, or production approval"
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "packaging",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/packaging",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       }
     }
   ],
