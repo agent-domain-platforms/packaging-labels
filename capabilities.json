@@ -94,5 +94,51 @@
       }
     }
   ],
-  "optional_skill": "skills/ean13-label-editing/SKILL.md"
+  "optional_skill": "skills/ean13-label-editing/SKILL.md",
+  "worked_example": {
+    "question": "Can a readable barcode still fail?",
+    "before": "Both label PDFs decode to the same EAN-13",
+    "after": "The marked PDF fails both quiet zones and cannot be committed",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "packaging",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "packaging",
+      "--out",
+      "trial-packaging"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "packaging",
+      "--verify",
+      "trial-packaging"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "packaging",
+      "--verify",
+      "examples/verified/packaging/sample"
+    ],
+    "guide": "examples/verified/packaging/README.md",
+    "receipt": "examples/verified/packaging/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/packaging/sample/clean.pdf",
+      "examples/verified/packaging/sample/blocked.pdf"
+    ],
+    "sha256": {
+      "examples/verified/packaging/sample/clean.pdf": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8",
+      "examples/verified/packaging/sample/blocked.pdf": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f",
+      "examples/verified/packaging/sample/workflow-result.json": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+    }
+  }
 }

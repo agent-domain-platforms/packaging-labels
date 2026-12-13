@@ -1,8 +1,36 @@
 # SVG label copy editing, PDF export and EAN-13 verification
 
+## Can a readable barcode still fail?
+
+Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed. This example uses synthetic inputs.
+
+[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
+
 Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.
 
 agent-domain-packaging 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/packaging/README.md) · [Agent guide](skills/ean13-label-editing/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py packaging --plan
+python tools/try_workflow.py packaging --verify examples/verified/packaging/sample
+```
+
+### Repeat the workflow
+
+Check the native PDF and barcode requirements in the package guide. Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py packaging --out trial-packaging
+python tools/try_workflow.py packaging --verify trial-packaging
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
@@ -58,7 +86,7 @@ python -m pip install . pytest
 python -m pytest -q
 ```
 
-See the [package README](packages/packaging/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/ean13-label-editing/SKILL.md) for agent guidance.
+See the [package README](packages/packaging/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 
