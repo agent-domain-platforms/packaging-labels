@@ -148,5 +148,19 @@
       "examples/verified/packaging/sample/blocked.pdf": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f",
       "examples/verified/packaging/sample/workflow-result.json": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
+    "version_check": {
+      "argv": [
+        "adp-packaging",
+        "describe"
+      ],
+      "json_pointer": "/result/version",
+      "expected": "0.1.0a4",
+      "stop_on_mismatch": true
+    }
   }
 }

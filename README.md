@@ -14,6 +14,20 @@ agent-domain-packaging 0.1.0a4 is an experimental alpha. This source distributio
 
 [Input limits and commands](packages/packaging/README.md) · [Agent guide](skills/ean13-label-editing/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/result/version` is missing or differs from
+`0.1.0a4`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [examples/label.svg](packages/packaging/examples/label.svg) → refill-label.svg. Copy this editable 100 × 120 mm SVG unchanged as refill-label.svg. Keep its object IDs and use the matching synthetic ApprovalSpec.
+- [examples/approval.json](packages/packaging/examples/approval.json) → refill-approval.json. Copy this ApprovalSpec unchanged as refill-approval.json and pair it with examples/label.svg. Stop if the canvas or declared object IDs belong to a different label.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
