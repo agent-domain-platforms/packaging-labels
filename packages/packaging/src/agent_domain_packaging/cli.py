@@ -9,7 +9,9 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from .state import Rejected, Store, canonical, digest
+from .approval import audit_sku_ean13, read_approval
+from .font_comparison import compare_font_sizes
+from .state import Rejected, Store, digest
 
 
 class JsonParser(argparse.ArgumentParser):
@@ -40,6 +42,9 @@ def parser():
     derive.add_argument("--svg", type=Path, required=True, help="Readonly canonical SVG template")
     derive.add_argument("--spec", type=Path, required=True, help="External ApprovalSpec for exactly this SKU")
     derive.add_argument("--sku", required=True, help="Expected SKU identifier, matched against ApprovalSpec")
+    audit = commands.add_parser("audit-sku-ean13", help="Check two ApprovalSpecs for a shared EAN-13")
+    audit.add_argument("--spec", type=Path, action="append", required=True,
+                       help="Repeat for each of two distinct SKU ApprovalSpec v1 JSON files")
     patch = commands.add_parser("patch", help="Change text, position, or font size in one named copy field")
     patch.add_argument("--base-revision", required=True)
     patch.add_argument("--field", required=True)
@@ -47,6 +52,12 @@ def parser():
     patch.add_argument("--x", type=finite)
     patch.add_argument("--y", type=finite)
     patch.add_argument("--font-size-mm", type=finite, help="Effective font size in page millimetres")
+    compare = commands.add_parser("compare-font-sizes", help="Evaluate proof sizes against one revision without editing the job")
+    compare.add_argument("--revision", required=True)
+    compare.add_argument("--field", required=True, help="Declared editable copy field")
+    compare.add_argument("--font-size-mm", type=finite, action="append", required=True,
+                         help="Repeat for each effective font size in page millimetres")
+    compare.add_argument("--out", type=Path, required=True, help="Separate directory for the result and passing proofs")
     export = commands.add_parser("export", help="Render the current revision to an immutable PDF artifact")
     validate = commands.add_parser("validate", help="Compare source and exported PDF with the approval specification")
     validate.add_argument("--artifact", required=True)
@@ -61,33 +72,23 @@ def parser():
 
 
 def input_files(args):
-    def unique_object(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f"Duplicate approval specification key: {key}")
-            result[key] = value
-        return result
-
-    limits = ((args.svg, 1_000_000), (args.spec, 64_000))
-    for path, limit in limits:
-        if path.stat().st_size > limit:
-            raise Rejected("UNSUPPORTED_INPUT", f"{path.name} exceeds the {limit}-byte input limit")
-    svg, spec_bytes = args.svg.read_bytes(), args.spec.read_bytes()
+    if args.svg.stat().st_size > 1_000_000:
+        raise Rejected("UNSUPPORTED_INPUT", f"{args.svg.name} exceeds the 1000000-byte input limit")
     try:
-        spec = json.loads(spec_bytes, object_pairs_hook=unique_object)
-        canonical(spec)  # Reject NaN / Infinity before recording a request.
-    except (ValueError, UnicodeError, RecursionError) as exc:
-        raise Rejected("UNSUPPORTED_INPUT", f"Invalid approval specification JSON: {exc}") from exc
-    if not isinstance(spec, dict):
-        raise Rejected("UNSUPPORTED_INPUT", "Approval specification must be a JSON object")
-    return svg, spec
+        _, spec = read_approval(args.spec)
+    except ValueError as exc:
+        raise Rejected("UNSUPPORTED_INPUT", str(exc)) from exc
+    return args.svg.read_bytes(), spec
 
 
 def dispatch(args):
     if args.command == "describe":
         card = files("agent_domain_packaging").joinpath("capability.json")
         return {"ok": True, "result": json.loads(card.read_text(encoding="utf-8"))}
+    if args.command == "audit-sku-ean13":
+        if args.state is not None:
+            raise Rejected("INVALID_ARGUMENT", "Run audit-sku-ean13 with approval files only, without --state")
+        return {"ok": True, "result": audit_sku_ean13(args.spec)}
     if args.state is None:
         raise Rejected("INVALID_ARGUMENT", "Pass --state DIRECTORY before the command")
     store = Store(args.state)
@@ -95,6 +96,9 @@ def dispatch(args):
         return {"ok": True, "result": store.inspect(args.revision)}
     if args.command == "status":
         return {"ok": True, "result": store.status(args.operation_id)}
+    if args.command == "compare-font-sizes":
+        result = compare_font_sizes(store, args.revision, args.field, args.font_size_mm, args.out)
+        return {"ok": True, "result": result}
     if args.command in ("init", "derive-sku"):
         svg, spec = input_files(args)
         request = {"svg_sha256": digest(svg), "spec": spec}

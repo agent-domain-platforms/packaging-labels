@@ -2,243 +2,253 @@
   "schema_version": "1",
   "canonical_repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "package": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "packages/packaging"
   },
   "catalog": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "tag": "v0.1.0-alpha.10",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "skills/ean13-label-editing"
   },
   "example": {
-    "tag": "skills-v0.1.4",
-    "commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+    "tag": "skills-v0.1.5",
+    "commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "path": "examples/verified/packaging",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "6f7ab80f063cfb06d3305cb5fb286cdbb9f70a0b4ae536ecbe70fbc72b25d1b9"
+    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": ".gitignore",
       "sha256": "1fdeb0425839191c2c45a87053979718d505604bc9d51ea6b7536dad27b62804"
     },
     "LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "a4e9dca0cdacb5053007eb035d23d22f40dc613783fcfff5efd250212e265a6f"
+      "sha256": "faebbb93a0e1815c3a7d2548bb02d03071933339c799407133d397ca69107a6d"
     },
     "capabilities.json": {
-      "sha256": "55e81ede0f40b3de6f2b71446e1f8ce470c4f694450c1e94e5a4a49885638dbc"
+      "sha256": "bc4a192e1e02c569f8573b927a2cd8ddf6c474974d6944b22443883e17096dde"
     },
     "examples/verified/packaging/README.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/packaging/README.md",
       "sha256": "3cb32ba8f1f9ead2efb204e1a9177927463a0084b59e742ac66fe2abf7191fc3"
     },
     "examples/verified/packaging/run.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/packaging/run.py",
       "sha256": "0833a54bc8966a20504507b19bac44a09217b7b854c369fb3269ad73dde79bd5"
     },
     "examples/verified/packaging/sample/blocked.pdf": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/packaging/sample/blocked.pdf",
       "sha256": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f"
     },
     "examples/verified/packaging/sample/clean.pdf": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/packaging/sample/clean.pdf",
       "sha256": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8"
     },
     "examples/verified/packaging/sample/workflow-result.json": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "examples/verified/packaging/sample/workflow-result.json",
-      "sha256": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+      "sha256": "6d421d4383ff022cad774ae9867a5ea904137c15d5134b346acadc1b462a2991"
     },
     "first-check.json": {
-      "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868"
+      "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c"
     },
     "packages/packaging/LICENSE": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/LICENSE",
       "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
     },
     "packages/packaging/MANIFEST.in": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/MANIFEST.in",
       "sha256": "a913a72a6ccf57197a322e8c9c68432795dfe20d9b93476a15e47de531b6564e"
     },
     "packages/packaging/README.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/README.md",
-      "sha256": "96567a7f265620a0429257f176e5891dc014e2dc3ea33ac44a0606b53d66dae7"
+      "sha256": "59462a0dc9c8d111e78490580fba43a4584b18edcc24052ef9ca38ba8c280a7e"
     },
     "packages/packaging/THIRD_PARTY_NOTICES.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/THIRD_PARTY_NOTICES.md",
       "sha256": "bef1879bdd3c0412b4ef5db595f2811f15995cacd00511962496a8ff66617a6e"
     },
     "packages/packaging/capability.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/capability.json",
-      "sha256": "fec3b1518840025e3470a8cfa2175fecf62f674c91d893b7c11c3eabe5010b88"
+      "sha256": "a573f8662b12151f6e1d0ec255e1cbb717f88308ac5c801a0ba92ea8fc9d47f1"
     },
     "packages/packaging/examples/alpha4/prepare.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/alpha4/prepare.py",
       "sha256": "6ec97b0614adf3843f94c8ae854b43371f00c652597a3ef845517374878e6408"
     },
     "packages/packaging/examples/approval.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/approval.json",
       "sha256": "cee5c9bb2fe358804fc8f317d8de2d6461dc1749369da7c30a38121ce17299e7"
     },
     "packages/packaging/examples/consumer/PROVENANCE.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/consumer/PROVENANCE.md",
       "sha256": "b5743612e7f63775c6beba7a11858d25a5d65412daceb59b70e021100a1a2f8b"
     },
     "packages/packaging/examples/consumer/approval.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/consumer/approval.json",
       "sha256": "26705851eead23f62324a38d8e53d0fb1a509de44a866828f410f1b61065e6c4"
     },
     "packages/packaging/examples/consumer/input-label.svg": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/consumer/input-label.svg",
       "sha256": "c68b91a242d1ce4eaaf80aedbddebeb5b733ce8d2786a2a9a51872d7bccaedf8"
     },
     "packages/packaging/examples/consumer/regenerate_input.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/consumer/regenerate_input.py",
       "sha256": "9b44372cbec9d21db29d8e797dfc11a14d2548961902e1f4721b06782273195c"
     },
     "packages/packaging/examples/consumer/task.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/consumer/task.md",
       "sha256": "556b92bf959f2f8a68613b9a604e3e84f627d729caf5a42a6f390c33ab0f0d5d"
     },
     "packages/packaging/examples/expected_workflows.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/expected_workflows.json",
       "sha256": "7e02f199879bb32bf6cdd968d8c095fe812411b1a03f7c0c03bc1818212fd0f0"
     },
     "packages/packaging/examples/generate_fixture.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/generate_fixture.py",
       "sha256": "e1d8f3bb317d4fe80234c0abcdbff4e8eff1a39407470c411de6c6a337516494"
     },
     "packages/packaging/examples/label.svg": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/examples/label.svg",
       "sha256": "dedbde5006546000088198dd1817366d9f25722df78696d7f8ad12903e99f98b"
     },
     "packages/packaging/pyproject.toml": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/pyproject.toml",
-      "sha256": "8dc52518d39708f6c7aeb7aafd528494fe5ea472fc9c2acdd7fabe878ca7ac54"
+      "sha256": "da3ab05811e8b9302f98872376c9cc849d5fa975502838b9070dda772a5455c5"
     },
     "packages/packaging/release-notes.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/release-notes.md",
       "sha256": "4bff0c7aafcc00a3ff8b73eb90b684896b588ae7aec48e6b021bb6e2fd2db64c"
     },
     "packages/packaging/src/agent_domain_packaging/__init__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/__init__.py",
-      "sha256": "b46ed39e9de70e258aadca027377d10338cdbf3de0c28a927e117a34c31f0bb1"
+      "sha256": "8ceebcdd002039ac7feda01b01376efbad84bfa82f79b73e9b2245eaa4aec7c0"
     },
     "packages/packaging/src/agent_domain_packaging/__main__.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/__main__.py",
       "sha256": "849162808fbd2f320a8657b71cf69ef03039b5e2992f011e81f7c71cb2a678d1"
     },
+    "packages/packaging/src/agent_domain_packaging/approval.py": {
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_path": "packages/packaging/src/agent_domain_packaging/approval.py",
+      "sha256": "1e83c4568a03dcfd874d5dc44537ae9d3bf0bf97ef2082caac94205e0225cadf"
+    },
     "packages/packaging/src/agent_domain_packaging/capability.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/capability.json",
-      "sha256": "fec3b1518840025e3470a8cfa2175fecf62f674c91d893b7c11c3eabe5010b88"
+      "sha256": "a573f8662b12151f6e1d0ec255e1cbb717f88308ac5c801a0ba92ea8fc9d47f1"
     },
     "packages/packaging/src/agent_domain_packaging/cli.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/cli.py",
-      "sha256": "8fa943948c7c889ac4352fe400d2684d8581cb28935ad1ff4f54cd8a80523573"
+      "sha256": "c2fd48b3350dc3d6d993daa012ab3c8ddddf378c81de950b8acb16b3ea0825ca"
     },
     "packages/packaging/src/agent_domain_packaging/ean13.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/ean13.py",
       "sha256": "535d8f0d14451c2d39c48687c8d284dc964df9284f419cde4645d1ce3cf8f5fa"
     },
+    "packages/packaging/src/agent_domain_packaging/font_comparison.py": {
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_path": "packages/packaging/src/agent_domain_packaging/font_comparison.py",
+      "sha256": "a5d81e3ef7dc2b0e46f273bdfd7d7d2533bfa542cd30b32d92b89d5750f1eafb"
+    },
     "packages/packaging/src/agent_domain_packaging/inspect_pdf.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/inspect_pdf.py",
       "sha256": "5c33a959ce33de18c16062d59333bb7b6d5620a5a2cc4f000e033e342e88f33c"
     },
     "packages/packaging/src/agent_domain_packaging/inspect_svg.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/inspect_svg.py",
       "sha256": "d8be9f68afe7bd02dfdd241e8d3605594abf725995b2e340b691aa9e8b677a77"
     },
     "packages/packaging/src/agent_domain_packaging/profile.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/profile.py",
-      "sha256": "188a4b151e78900a209c97b0c2798289f1454bb6ced91877cc41b643f1494a21"
+      "sha256": "a46018cbb414ebaa05362deef64fa21281442d31000566624885ca7abd4e73ff"
     },
     "packages/packaging/src/agent_domain_packaging/quiet_zone.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/quiet_zone.py",
       "sha256": "e308ad2a41f167fe6f6b9ac043c9de94568f17866f25a1d8f3cd9dbe1e345551"
     },
     "packages/packaging/src/agent_domain_packaging/state.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/state.py",
-      "sha256": "fd15bd92a1be895e84831e6fb9fee4b23b6c02d508fe50feea61667e76aa4df9"
+      "sha256": "85c22dd3459c28dd945b2d17e971748e5118a209d8df357d3946c0aa673f6243"
     },
     "packages/packaging/src/agent_domain_packaging/visibility_gate.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/src/agent_domain_packaging/visibility_gate.py",
       "sha256": "e6911ab02714a34bdf708032f4c382c90cd233e8168ffac54c621212d6d696e7"
     },
     "packages/packaging/tests/font_size_expectations.json": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/tests/font_size_expectations.json",
       "sha256": "1200e86554eaede88dcd5b471baba80b8c0d296912f3b5f6824c3fde81cb00c4"
     },
     "packages/packaging/tests/test_cli_workflows.py": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "packages/packaging/tests/test_cli_workflows.py",
-      "sha256": "15b8d2cdeeba4d43dbb7ad90ed2d0a540d7eacd314a0522de22d572f8acee790"
+      "sha256": "8046408a9e4e768863a2bcdd23e5dd3a8ab01eff33d9bd8068b72611b042f961"
     },
     "skills/ean13-label-editing/SKILL.md": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "skills/ean13-label-editing/SKILL.md",
-      "sha256": "1ea652ff670856e3c29003bcdb2c48de3e0b40e0e705c57c84a93f58984b52cf"
+      "sha256": "5123cda3b9f6747a64da10105c31dea01e3d54adf304f8344fba780a6f886ec8"
     },
     "tools/try_workflow.py": {
-      "source_commit": "179f7463e95366e89d1ffb6c6e530c9964080c50",
+      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
   },
   "first_check": {
-    "base_commit": "5eaaacf58e575ce589e3daa7192fdf0daaa77772",
+    "base_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
     "base_path": "site/tasks/packaging/first-check.json",
     "inputs_path": "docs/first-checks/inputs/packaging.json",
     "inputs_sha256": "23b6e9bac04eb6a10e5a5cd9af4142564e86620959ea064622b2e377e58d921f",

@@ -1,6 +1,8 @@
 # Agent Domain Packaging
 
-Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Python `0.1.0a4` adds opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
+The target repository prerelease is `v0.1.0-alpha.10` for Python package `agent-domain-packaging` version `0.1.0a5`. Use the release links once the assets are published. [Target release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10) · [Wheel](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) · [Source distribution](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz) · [Release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json) · [SHA256SUMS](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS)
+
+Agent Domain Packaging is a local platform for external agents to compose packaging design, editing, calculation, validation, and output operations over shared objects and revisions. Alpha.4 added opt-in digital EAN-13 quiet-zone inspection and experimental SKU-specific candidate generation from one SVG template.
 
 | Platform layer | Alpha.4 profile | Extension boundary |
 |---|---|---|
@@ -10,15 +12,23 @@ Agent Domain Packaging is a local platform for external agents to compose packag
 
 ## Installation and scope
 
-Find the packaging artifacts under [GitHub Releases](https://github.com/agent-domain-platforms/agent-domain-platforms/releases) or build them from this package directory. For a downloaded archive, match the name, version, and SHA-256 against that release's `release-manifest.json` and `SHA256SUMS`. Install the wheel from its directory:
+Once the target release assets are published, match the archive name and package version to the release manifest. Compare the archive's SHA-256 against both the manifest and `SHA256SUMS`. Stop if any value differs. From the directory containing the wheel, run:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\agent_domain_packaging-0.1.0a5-py3-none-any.whl
+```
+
+Install the verified wheel and check the installed CLI:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a4-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\agent_domain_packaging-0.1.0a5-py3-none-any.whl
 .\.venv\Scripts\adp-packaging.exe describe
 ```
 
-To install from the source distribution, substitute `agent_domain_packaging-0.1.0a4.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install the wheel under `dist`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
+Continue only if `describe` reports `ok: true`, `result.package: "agent-domain-packaging"`, and `result.version: "0.1.0a5"`. Stop on a mismatch. For the bare `adp-packaging` commands below, activate that environment or use its CLI executable path.
+
+To install from the source distribution, substitute `agent_domain_packaging-0.1.0a5.tar.gz` in the install command. To build from a checkout, install `build` and run `python -m build` from this package directory, then install `dist/agent_domain_packaging-0.1.0a5-py3-none-any.whl`. Python 3.12 is the verification baseline. Compatible native PDF and barcode dependencies are required. Runtime uses local files and needs no account, API key, or network service.
 
 For installation on a disconnected machine, bring the wheel and compatible dependency wheels in an offline wheelhouse and install with `pip install --no-index --find-links WHEELHOUSE WHEEL`. `describe` returns the capability descriptor bundled with the installed build. See this checkout's [capability card](capability.json) for the latest documentation. Local workflow checks do not establish public discovery, autonomous selection, or task-level costs.
 
@@ -33,7 +43,7 @@ In alpha.3 a copy field can declare an optional `min_font_size_mm` in ApprovalSp
 
 ## JSON commands
 
-Pass `--state DIRECTORY` before the command. Each mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
+Pass `--state DIRECTORY` before a job command. Each job mutation takes `--operation-id ID`. The response has `ok` and either `result` or an `error` with a code and explanation. A completed validation returns `ok: true` and a separate `result.status` of `pass`, `fail`, or `unknown`. A rejected operation returns `ok: false` and exit status 2. CLI help is human-readable.
 
 On ordinary execution the exit status describes the command. `validate` can exit 0 with `result.status: "fail"` or `"unknown"`. `status --operation-id ID` can exit 0 after finding a receipt whose nested `result.ok` is false and whose `result.status` is `"failed"`. Read the nested verdict before taking the next action. An external process interruption can end the CLI without a JSON response or with an OS-specific exit status. Reopen the state, query the operation receipt, and retry the same request and operation ID if needed.
 
@@ -42,8 +52,10 @@ On ordinary execution the exit status describes the command. `validate` can exit
 | `describe` | Returns capabilities. No state directory needed. |
 | `init --svg PATH --spec PATH` | Imports one label and returns the label ID and baseline revision. An imported baseline has no passing evidence yet. |
 | `derive-sku --svg TEMPLATE --spec APPROVAL --sku ID` | Checks the requested SKU against its approval and creates one unconfirmed candidate in a fresh state. Returns SKU, template and spec hashes, baseline and candidate revisions, and changed object IDs. |
+| `audit-sku-ean13 --spec APPROVAL_A --spec APPROVAL_B` | Reads two ApprovalSpecs and flags both entries if distinct SKUs declare the same EAN-13. Run without `--state` or an operation ID. |
 | `inspect [--revision REV]` | Returns source objects, approval spec, active and committed revisions. Declared semantic fields include anchor position and effective `font_size_mm`. A historical revision remains inspectable. |
 | `patch --base-revision REV --field ID [--text TEXT] [--x MM] [--y MM] [--font-size-mm MM]` | Changes one declared copy field in the active revision and returns a candidate revision. Size is a finite, positive number in page millimetres after transforms. A size-only patch preserves the anchor and other objects. |
+| `compare-font-sizes --revision REV --field ID --font-size-mm MM [--font-size-mm MM ...] --out DIR` | Compares caller-supplied sizes in a development build. Writes a separate receipt and passing proof PDFs while leaving the job unchanged. |
 | `export --revision REV` | Renders the active candidate, or the committed revision when no candidate is active. Returns an artifact ID, SHA-256 and PDF path. |
 | `validate --revision REV --artifact PDF_ID` | Returns status, issues, and a validation reference bound to the exact source, PDF, and approval spec hashes. |
 | `commit --revision REV --validation CHECK_ID` | Promotes the active revision only if matching evidence passes and the PDF bytes still match. |
@@ -53,6 +65,47 @@ On ordinary execution the exit status describes the command. `validate` can exit
 An edit produces a new revision, so existing PDFs and validation results still refer to the prior revision. An abandoned or failed candidate cannot advance the committed revision. Repeating an operation with the same ID and normalized arguments returns its original result. Reusing an ID for different arguments returns `OPERATION_CONFLICT`. `STALE_REVISION`, `STALE_ARTIFACT`, and `STALE_VALIDATION` call for a fresh inspection and evidence tied to the current revision. If the export response or its materialized file is lost, replay the same export to redeliver the recorded bytes. `status` itself only reads the receipt. Keep the same state directory at the same path across runs. The SQLite state and PDF artifacts form one local job.
 
 Existing state, source revisions, and receipts remain readable. The alpha.4 validator is `basic-label-v1@0.1.0a4+quiet-zone.1`. To commit after upgrading, validate the current revision and its PDF with a new operation ID. Replaying an old validation retrieves its historical result, and a commit with that evidence returns `STALE_VALIDATION`.
+
+## Compare font sizes in a development build
+
+The Alpha 9 wheel predates `compare-font-sizes`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each size uses the same stored revision, field, anchor, and approval specification. Pass 1 to 8 distinct positive sizes in effective page millimetres. A known historical revision works for comparison. Applying a size still requires an active revision.
+
+From the package directory in PowerShell, prepare the synthetic work order and stage its approved copy:
+
+```powershell
+$cli = (Get-Command adp-packaging -CommandType Application).Source
+New-Item -ItemType Directory label-fit-trial -ErrorAction Stop | Out-Null
+$spec = Get-Content -Raw examples/consumer/approval.json | ConvertFrom-Json
+($spec.copy | Where-Object id -eq 'product') | Add-Member -NotePropertyName min_font_size_mm -NotePropertyValue 4.25
+$spec | ConvertTo-Json -Depth 16 | Set-Content label-fit-trial/approval.json -Encoding utf8
+$state = 'label-fit-trial/state'
+$initial = & $cli --state $state init --svg examples/consumer/input-label.svg --spec label-fit-trial/approval.json --operation-id import | ConvertFrom-Json
+if (-not $initial.ok) { throw 'Label import failed' }
+$long = & $cli --state $state patch --base-revision $initial.result.revision --field product --text 'BOTANICAL HAND SOAP REFILL' --operation-id approved-copy | ConvertFrom-Json
+if (-not $long.ok) { throw 'Copy edit failed' }
+& $cli --state $state compare-font-sizes --revision $long.result.revision --field product --font-size-mm 5 --font-size-mm 4 --font-size-mm 4.25 --out label-fit-trial/proofs
+```
+
+Read `result.candidates` in request order. At 5 mm the line exceeds the safe area and reports `TEXT_UNSAFE`. At 4 mm it reports `FONT_TOO_SMALL`. At 4.25 mm the generated PDF passes and its rendered barcode decodes to `2345678901234`. Each result includes its verdict and issues. Rendered candidates include PDF observations and a digest. Passing rows also point to the retained PDF. A zero exit code means the run completed. Even a completed comparison can have no passing size.
+
+The command keeps the current candidate and confirmed revision in place. Its `comparison.json` and PDF proofs are stored in a directory separate from the job and carry `commit_eligible: false`. To apply a size, inspect the active revision, use `patch`, then `export` and `validate` through the job. Commit only if the job's validation passes and confirmation is requested. The command checks the supplied sizes for this profile and measures digital PDF output. It does not search unrequested sizes or certify physical print.
+
+After a lost response, repeat the same request with the same completed output directory. Replay checks the SHA-256 of the complete saved request and result and the bytes of every retained PDF, then returns the saved result without rendering again. An unreadable or changed receipt, including one from an earlier development build without a checksum, returns `INVALID_COMPARISON_RECEIPT`. Different requests and damaged PDFs still return `COMPARISON_OUTPUT_CONFLICT` and `COMPARISON_PROOF_MISMATCH` respectively. To recover from a rejected or incomplete output, keep it for inspection and run the comparison in a fresh output directory. The checksum covers accidental changes. Anyone who can rewrite the receipt can also replace its checksum.
+
+## Audit two approvals in a development build
+
+The Alpha 9 wheel predates `audit-sku-ean13`. Use the local `0.1.0a5` build or the target wheel once published. Check that `describe` lists the command. Each input must be a complete ApprovalSpec v1 JSON file with a distinct `sku.id`, its matching approved copy field, and a valid 13-digit `barcode.expected` string under `EAN-13`. The command preserves leading zeroes.
+
+From this package directory in PowerShell, prepare synthetic approvals and run the audit:
+
+```powershell
+python examples/alpha4/prepare.py sku-audit-trial
+adp-packaging audit-sku-ean13 --spec sku-audit-trial/approval-a.json --spec sku-audit-trial/approval-b.json
+```
+
+Exit 0 means the audit completed. Read `result.status` for `pass` when the declarations have distinct EAN-13 values or `review` when both SKUs share one. In the shared case, both entries report `review` and the `EAN13_SHARED_BY_MULTIPLE_SKUS` issue identifies the two zero-based input indexes. Each entry carries its input order, SKU, EAN-13, status, and raw input SHA-256. Duplicate SKU IDs, malformed approvals, or unreadable files return exit 2 with a JSON error.
+
+Repeat the same command to obtain the same result from unchanged inputs. The audit reads local JSON and returns JSON to stdout. It writes no files and creates no label state. Review a shared number against the authorized product records. The audit covers the two submitted declarations. It does not inspect artwork or physical labels, confirm ownership, issue codes, or approve production.
 
 ## Alpha.4 CLI examples
 

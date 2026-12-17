@@ -6,11 +6,11 @@ Edit approved copy in a supported SVG label. Check glyph bounds and decode the e
 
 Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed. This example uses synthetic inputs.
 
-[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [How to fit longer text at the approved font minimum and read the PDF barcode](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/packaging) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
+[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [How to fit longer text at the approved font minimum and read the PDF barcode](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.5/examples/decisions/packaging) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
 
 Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.
 
-agent-domain-packaging 0.1.0a4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-packaging 0.1.0a5 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 [Input limits and commands](packages/packaging/README.md) · [Agent guide](skills/ean13-label-editing/SKILL.md) · [Machine-readable index](capabilities.json)
 
@@ -20,7 +20,7 @@ Use [first-check.json](first-check.json) to compare your files with this version
 The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files) also links to the release and examples.
 Before opening files, run the version check in the JSON guide. Stop if
 `/result/version` is missing or differs from
-`0.1.0a4`.
+`0.1.0a5`.
 
 For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
 originals. Use fresh copies and review all conditions before running each command.
@@ -61,12 +61,14 @@ The summary checks the bundled run locally. It leaves out personal paths and fil
 
 ## Compose operations
 
+- Compare label font sizes against one approval and inspect PDF evidence.
+- Experimental. Check two SKU and EAN-13 pairs for a repeated code.
 - Check left and right EAN-13 quiet zones in the rendered label PDF.
 - Experimental — Generate two SKU variants from one template and check each approval separately.
 - Apply approved wording and placement, export a candidate PDF, and confirm the revision after the SVG and PDF checks pass.
 - Check the approved minimum font size in source text and exported glyphs, then correct the candidate if validation fails.
 
-The [CLI reference and worked examples](packages/packaging/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/packaging/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/packaging.md) describes release verification.
+The [CLI reference and worked examples](packages/packaging/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/packaging/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/platforms/packaging.md) describes release verification.
 
 ### Choose another workflow in these cases
 
@@ -79,19 +81,19 @@ The [CLI reference and worked examples](packages/packaging/README.md) show how t
 
 Use Python 3.12 or 3.13 with compatible native PDF and barcode dependencies.
 
-Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
+Download the Python wheel listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json). Run these commands in an activated virtual environment. Adjust the archive path to match its download location.
 
 ```sh
-python -m pip install ./agent_domain_packaging-0.1.0a4-py3-none-any.whl
+python -m pip install ./agent_domain_packaging-0.1.0a5-py3-none-any.whl
 adp-packaging describe
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent_domain_packaging-0.1.0a4-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl) | `7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478` |
-| [agent_domain_packaging-0.1.0a4.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz) | `83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b` |
+| [agent_domain_packaging-0.1.0a5-py3-none-any.whl](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl) | `46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a` |
+| [agent_domain_packaging-0.1.0a5.tar.gz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz) | `a378327782141c7840f27eae4e9eb0246e7694acfd03ab970cd2329614d0ea22` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10)
 
 ## Test this checkout
 

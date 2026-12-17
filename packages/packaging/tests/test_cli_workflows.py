@@ -49,9 +49,10 @@ class PackagingCLIWorkflows(unittest.TestCase):
         self.operation += 1
         return f"{name}-{self.operation}"
 
-    def invoke(self, *args, lose_response=False):
+    def invoke(self, *args, lose_response=False, with_state=True):
+        state_args = ["--state", str(self.state)] if with_state else []
         process = subprocess.run(
-            self.command + ["--state", str(self.state)] + [str(arg) for arg in args],
+            self.command + state_args + [str(arg) for arg in args],
             cwd=PACKAGE,
             env=self.env,
             capture_output=True,
@@ -221,6 +222,109 @@ class PackagingCLIWorkflows(unittest.TestCase):
                 self.assertAlmostEqual(new_value, origin + (old_value - origin) * scale,
                                        delta=0.03, msg="Actual PDF glyphs must scale about the preserved anchor")
 
+    def test_font_size_comparison_preserves_job_and_replays_only_intact_proofs(self):
+        consumer = EXAMPLES / "consumer"
+        source = consumer / "input-label.svg"
+        original = source.read_bytes()
+        self.spec = json.loads((consumer / "approval.json").read_text(encoding="utf-8"))
+        self.spec["copy"][0]["min_font_size_mm"] = 4.25
+        self.spec_path = self.work / "approved.json"
+        self.spec_path.write_text(json.dumps(self.spec), encoding="utf-8")
+        approval_bytes = self.spec_path.read_bytes()
+        self.gold["safe_bbox_mm"] = [14, 12, 106, 88]
+        self.gold["barcode_payload"] = "2345678901234"
+        imported = self.init(source)
+        previous = self.patch(imported, "product", "--text", "BOTANICAL HAND SOAP REFILL",
+                              "--font-size-mm", 4.25)
+        prior_pdf, prior_check = self.export_validate(previous)
+        self.assertEqual(prior_check["status"], "pass")
+        self.commit(previous, prior_check["validation"])
+        current = self.patch(previous, "product", "--font-size-mm", 5)
+        status_before = self.success("status")
+        before = {path.relative_to(self.state): path.read_bytes()
+                  for path in self.state.rglob("*") if path.is_file()}
+
+        out = self.work / "proofs"
+        args = ("compare-font-sizes", "--revision", current, "--field", "product", "--out", out)
+        sizes = ("--font-size-mm", 5, "--font-size-mm", 4, "--font-size-mm", 4.25)
+        result = self.success(*args, *sizes)
+        self.assertFalse(result["commit_eligible"])
+        self.assertEqual(result["revision"], current)
+        self.assertEqual(result["anchor_mm"], [33, 28])
+        active = self.success("inspect")
+        self.assertEqual(result["source_sha256"], active["revision_sha256"])
+        self.assertEqual(result["spec_sha256"], active["spec_sha256"])
+        candidates = result["candidates"]
+        self.assertEqual([(row["font_size_mm"], row["status"]) for row in candidates],
+                         [(5, "fail"), (4, "fail"), (4.25, "pass")])
+        self.assertIn("TEXT_UNSAFE", [issue["code"] for issue in candidates[0]["issues"]])
+        self.assertEqual({issue["origin"] for issue in candidates[1]["issues"]
+                          if issue["code"] == "FONT_TOO_SMALL"}, {"svg", "pdf"})
+        self.assertIsNone(candidates[0]["pdf"])
+        self.assertIsNone(candidates[1]["pdf"])
+        self.assertFalse(candidates[2]["issues"])
+        proof = candidates[2]["pdf"]
+        path = Path(proof["path"])
+        self.assertEqual(list(out.glob("*.pdf")), [path])
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), proof["sha256"])
+        self.assert_final_pdf(proof)
+
+        saved = {item.name: (item.read_bytes(), item.stat().st_mtime_ns) for item in out.iterdir()}
+        self.assertEqual(self.success(*args, *sizes), result)
+        self.assertEqual({item.name: (item.read_bytes(), item.stat().st_mtime_ns) for item in out.iterdir()}, saved)
+        self.reject("COMPARISON_OUTPUT_CONFLICT", *args, "--font-size-mm", 4.25)
+        self.reject("INVALID_ARGUMENT", *args, "--font-size-mm", 5, "--font-size-mm", 5.0)
+
+        receipt_path = out / "comparison.json"
+        original_receipt = receipt_path.read_bytes()
+        for row, key in ((0, "issues"), (2, "candidate_svg_sha256"), (2, "pdf_observations")):
+            with self.subTest(missing_comparison_field=key):
+                receipt = json.loads(original_receipt)
+                del receipt["result"]["candidates"][row][key]
+                changed = json.dumps(receipt).encode("utf-8")
+                receipt_path.write_bytes(changed)
+                self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+                self.assertEqual(receipt_path.read_bytes(), changed)
+        receipt = json.loads(original_receipt)
+        receipt["result"]["anchor_mm"][0] += 1
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+        receipt = json.loads(original_receipt)
+        receipt["result"]["candidates"][2].update(status="fail", pdf=None)
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        self.reject("INVALID_COMPARISON_RECEIPT", *args, *sizes)
+        receipt_path.write_bytes(original_receipt)
+        self.assertEqual(self.success(*args, *sizes), result)
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), proof["sha256"])
+
+        no_proofs = self.work / "no-proofs"
+        no_pass = (*args[:-1], no_proofs, "--font-size-mm", 4, "--font-size-mm", 100_000_000)
+        no_pass_result = self.success(*no_pass)
+        self.assertEqual([row["status"] for row in no_pass_result["candidates"]], ["fail", "unknown"])
+        self.assertEqual(no_pass_result["candidates"][1]["issues"][0]["code"], "FONT_SIZE_UNVERIFIABLE")
+        self.assertEqual(self.success(*no_pass), no_pass_result)
+        self.assertEqual(list(no_proofs.iterdir()), [no_proofs / "comparison.json"])
+
+        self.assertEqual(self.success("status"), status_before)
+        self.assertEqual({item.relative_to(self.state): item.read_bytes()
+                          for item in self.state.rglob("*") if item.is_file()}, before)
+        self.assertEqual(source.read_bytes(), original)
+        self.assertEqual(self.spec_path.read_bytes(), approval_bytes)
+
+        self.reject("STALE_VALIDATION", "commit", "--revision", current, "--validation",
+                    result["comparison_id"], "--operation-id", "commit-comparison")
+        selected = self.patch(current, "product", "--font-size-mm", 4.25)
+        selected_pdf, selected_check = self.export_validate(selected)
+        self.assertEqual(selected_pdf["artifact_sha256"], proof["sha256"])
+        self.assertEqual(selected_check["status"], "pass")
+        self.assertEqual(self.success("status")["committed_revision"], previous)
+        self.assertEqual(hashlib.sha256(Path(prior_pdf["path"]).read_bytes()).hexdigest(),
+                         prior_pdf["artifact_sha256"])
+        self.assertEqual(self.success(*args, *sizes), result)
+        path.write_bytes(b"tampered")
+        self.reject("COMPARISON_PROOF_MISMATCH", *args, *sizes)
+        self.assertEqual(path.read_bytes(), b"tampered")
+
     def alpha4_inputs(self):
         inputs = self.work / "inputs"
         subprocess.run([sys.executable, str(EXAMPLES / "alpha4" / "prepare.py"), str(inputs)],
@@ -284,6 +388,53 @@ class PackagingCLIWorkflows(unittest.TestCase):
                 self.reject("VALIDATION_FAILED", "commit", "--revision", candidate,
                             "--validation", verdict["validation"], "--operation-id", "blocked-confirm")
                 self.assertEqual(self.success("status")["committed_revision"], revision)
+
+    def test_sku_ean13_audit_flags_both_distinct_skus_without_writing(self):
+        inputs = self.alpha4_inputs()
+        first, second = inputs / "approval-a.json", inputs / "approval-b.json"
+        second_spec = json.loads(second.read_text(encoding="utf-8"))
+        variants = {}
+        for name, value in {"shared": "1234567890135", "leading": "0123456789012",
+                            "wrong_checksum": "0123456789013", "numeric": 123456789012}.items():
+            spec = {**second_spec, "barcode": {**second_spec["barcode"], "expected": value}}
+            path = inputs / f"{name}.json"
+            path.write_text(json.dumps(spec), encoding="utf-8")
+            variants[name] = path
+        duplicate = inputs / "duplicate-key.json"
+        duplicate.write_text('{"schema_version":"2",'+second.read_text(encoding="utf-8").lstrip()[1:],
+                             encoding="utf-8")
+        self.init()
+        old = self.success("status")
+        before = {path: path.read_bytes() for path in self.work.rglob("*") if path.is_file()}
+
+        def audit(left, right):
+            return self.invoke("audit-sku-ean13", "--spec", left, "--spec", right, with_state=False)
+
+        distinct = audit(first, second)["result"]
+        self.assertEqual(distinct["status"], "pass")
+        self.assertEqual(distinct["issues"], [])
+        self.assertEqual([(row["sku_id"], row["ean13"]) for row in distinct["entries"]],
+                         [("REFILL-A", "1234567890135"), ("REFILL-B", "1234567890142")])
+        collision = audit(first, variants["shared"])["result"]
+        self.assertEqual(collision["status"], "review")
+        self.assertEqual([(row["index"], row["sku_id"], row["status"]) for row in collision["entries"]],
+                         [(0, "REFILL-A", "review"), (1, "REFILL-B", "review")])
+        self.assertEqual(collision["issues"], [{"code": "EAN13_SHARED_BY_MULTIPLE_SKUS",
+                                              "ean13": "1234567890135", "input_indexes": [0, 1]}])
+        self.assertEqual(collision["entries"][1]["input_sha256"],
+                         hashlib.sha256(before[variants["shared"]]).hexdigest())
+        self.assertEqual(audit(first, variants["shared"])["result"], collision)
+        self.assertEqual(audit(variants["leading"], first)["result"]["entries"][0]["ean13"],
+                         "0123456789012")
+        for operand in (variants["wrong_checksum"], variants["numeric"], duplicate):
+            with self.subTest(invalid_approval=operand.name):
+                error = audit(first, operand)["error"]
+                self.assertEqual((error["code"], error["input_index"]), ("UNSUPPORTED_INPUT", 1))
+        self.assertEqual(audit(first, first)["error"]["code"], "DISTINCT_SKUS_REQUIRED")
+        self.assertEqual(audit(first, inputs / "missing.json")["error"]["code"], "APPROVAL_READ_ERROR")
+        self.reject("INVALID_ARGUMENT", "audit-sku-ean13", "--spec", first, "--spec", second)
+        self.assertEqual(self.success("status"), old)
+        self.assertEqual({path: path.read_bytes() for path in self.work.rglob("*") if path.is_file()}, before)
 
     def test_two_generated_skus_bind_distinct_approval_output_and_evidence(self):
         inputs = self.alpha4_inputs()

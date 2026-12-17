@@ -6,37 +6,37 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.9",
-    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
+    "tag": "v0.1.0-alpha.10",
+    "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "packaging",
       "name": "agent-domain-packaging",
-      "version": "0.1.0a4",
+      "version": "0.1.0a5",
       "runtime": "python>=3.12,<3.14",
       "cli": "adp-packaging",
       "capability": "packages/packaging/capability.json",
-      "intent": "Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.",
+      "intent": "Edit an approved SVG label and verify the rendered PDF. Decode EAN-13, measure barcode quiet zones and check the copy and barcode for two separate SKU variants.",
       "readme": "packages/packaging/README.md",
       "source": "packages/packaging",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/packaging.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/platforms/packaging.md",
       "release_assets": [
         {
-          "filename": "agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl",
-          "sha256": "7ce1dca166c6a621b1c354cf25c6f250497fe0d3b14c65b1ffd4d1485d0bd478",
-          "size_bytes": 51596
+          "filename": "agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl",
+          "sha256": "46cb4cb819e0e15b9da39dbb3e67886addc5e6eb6a5bc351413b7060ba457f8a",
+          "size_bytes": 58674
         },
         {
-          "filename": "agent_domain_packaging-0.1.0a4.tar.gz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4.tar.gz",
-          "sha256": "83ec8bfba519fc98a711aebe3c3df3dc7a3d3d49535de1a70dd28a8199af281b",
-          "size_bytes": 73762
+          "filename": "agent_domain_packaging-0.1.0a5.tar.gz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5.tar.gz",
+          "sha256": "a378327782141c7840f27eae4e9eb0246e7694acfd03ab970cd2329614d0ea22",
+          "size_bytes": 84332
         }
       ],
       "install_argv": [
@@ -44,7 +44,7 @@
         "-m",
         "pip",
         "install",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent_domain_packaging-0.1.0a4-py3-none-any.whl"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent_domain_packaging-0.1.0a5-py3-none-any.whl"
       ],
       "capability_argv": [
         "adp-packaging",
@@ -57,7 +57,7 @@
           "requirement": "python>=3.12,<3.14"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/packaging/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/packaging/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Check left and right EAN-13 quiet zones in the rendered label PDF",
@@ -89,8 +89,8 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "packaging",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/packaging",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/packaging",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -146,12 +146,12 @@
     "sha256": {
       "examples/verified/packaging/sample/clean.pdf": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8",
       "examples/verified/packaging/sample/blocked.pdf": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f",
-      "examples/verified/packaging/sample/workflow-result.json": "edfea4c47fd34713b00dc781662c9a453c59933060e64506a1e978e3c79f3670"
+      "examples/verified/packaging/sample/workflow-result.json": "6d421d4383ff022cad774ae9867a5ea904137c15d5134b346acadc1b462a2991"
     }
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "cd9d074011b09d639f8cd7d96944f8bdfa756be31322171c9ae08ac6b9118868",
+    "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
     "version_check": {
       "argv": [
@@ -159,7 +159,7 @@
         "describe"
       ],
       "json_pointer": "/result/version",
-      "expected": "0.1.0a4",
+      "expected": "0.1.0a5",
       "stop_on_mismatch": true
     }
   }
