@@ -151,7 +151,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "d780ec0d88a94206c5230fc32218fa63b80abfaf567a6bcdddeae7ebbefd3b6c",
+    "sha256": "4e5fd74c8490628ac6186b9182ce3021fff0aa05caf6c0fb40cd68e0eff15247",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/packaging/#your-files",
     "version_check": {
       "argv": [
