@@ -6,7 +6,7 @@ Edit approved copy in a supported SVG label. Check glyph bounds and decode the e
 
 Both label PDFs decode to the same EAN-13. The marked PDF fails both quiet zones and cannot be committed. This example uses synthetic inputs.
 
-[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [How to fit longer text at the approved font minimum and read the PDF barcode](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.5/examples/decisions/packaging) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
+[clean.pdf](examples/verified/packaging/sample/clean.pdf) · [blocked.pdf](examples/verified/packaging/sample/blocked.pdf) · [How to fit longer text at the approved font minimum and read the PDF barcode](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/examples/decisions/packaging) · [Check results](examples/verified/packaging/sample/workflow-result.json) · [How it works](examples/verified/packaging/README.md)
 
 Check left and right EAN-13 quiet zones in the rendered label PDF. Generate two SKU variants from one template and check each approval separately.
 
