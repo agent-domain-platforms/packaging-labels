@@ -12,23 +12,23 @@
     "path": "capabilities.json"
   },
   "skill": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "skills/ean13-label-editing"
   },
   "example": {
-    "tag": "skills-v0.1.6",
-    "commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+    "tag": "skills-v0.1.7",
+    "commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
     "path": "examples/verified/packaging",
     "catalog": "site/catalog.json"
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "ea7b17c242c2e42e977db98beadefb37eacf4530d0388eb5affb2992509b37fc"
+    "sha256": "9b726f30cffdf5a11ef60dda8e84db2d053799c025071b7ce53a8c5544157a3c"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": ".gitattributes",
       "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
@@ -43,33 +43,33 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "2362dd573674ad6275b7e5cb0240d9534996ebce321c5a9d137b7ca1aaef4e3a"
+      "sha256": "4a81cf35a4cd386934e7f0248a38d5bedcfc4afc9743167e1faeb690d175fcf9"
     },
     "capabilities.json": {
       "sha256": "707d73c81370d55628d4fc5a45bf12aba1d70f79517d8759c9e72f0c7f15d494"
     },
     "examples/verified/packaging/README.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/packaging/README.md",
       "sha256": "3cb32ba8f1f9ead2efb204e1a9177927463a0084b59e742ac66fe2abf7191fc3"
     },
     "examples/verified/packaging/run.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/packaging/run.py",
       "sha256": "0833a54bc8966a20504507b19bac44a09217b7b854c369fb3269ad73dde79bd5"
     },
     "examples/verified/packaging/sample/blocked.pdf": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/packaging/sample/blocked.pdf",
       "sha256": "fd2ed6f86937b3288ca37a01d05735b103f068446ab8b4cf85cb0a6cb6c2687f"
     },
     "examples/verified/packaging/sample/clean.pdf": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/packaging/sample/clean.pdf",
       "sha256": "3840bf8d469eefee9fbb3c9b4fdc24ca0e5fe624c1238e97d1d92d62e3210cb8"
     },
     "examples/verified/packaging/sample/workflow-result.json": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "examples/verified/packaging/sample/workflow-result.json",
       "sha256": "6d421d4383ff022cad774ae9867a5ea904137c15d5134b346acadc1b462a2991"
     },
@@ -237,12 +237,12 @@
       "sha256": "8046408a9e4e768863a2bcdd23e5dd3a8ab01eff33d9bd8068b72611b042f961"
     },
     "skills/ean13-label-editing/SKILL.md": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "skills/ean13-label-editing/SKILL.md",
-      "sha256": "63f147d45cb484452368f74aaeca02be3c677bc8b1ab9bac5c198fa17288e225"
+      "sha256": "455f13b0f324c6fb3565422fa68b9878bb1cde48bbbc7e5b455e78c2a78cc06c"
     },
     "tools/try_workflow.py": {
-      "source_commit": "e7e458c927105c0700c9cfc2065c6bba062672b2",
+      "source_commit": "9365c4adb07c4ff262194fe51f66584b6f1158af",
       "source_path": "tools/try_workflow.py",
       "sha256": "16feeb3a8241e082d9e58435a8801018b48acac05dcab6a31402b2d811c48caf"
     }
